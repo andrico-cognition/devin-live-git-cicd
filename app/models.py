@@ -8,6 +8,7 @@ from pydantic import BaseModel, Field, model_validator
 class BookingStatus(StrEnum):
     BOOKED = "booked"
     CHECKED_IN = "checked_in"
+    CHECKED_OUT = "checked_out"
 
 
 class NewBooking(BaseModel):
