@@ -1,7 +1,7 @@
 from fastapi import APIRouter, HTTPException, status
 
 from app.models import Booking, NewBooking
-from app.store import RoomUnavailableError, store
+from app.store import BookingInUseError, RoomUnavailableError, store
 
 router = APIRouter(prefix="/bookings", tags=["bookings"])
 
@@ -42,10 +42,17 @@ def get_booking(booking_id: int) -> Booking:
     "/{booking_id}",
     status_code=status.HTTP_204_NO_CONTENT,
     summary="Delete a booking",
-    responses={404: {"description": "Booking not found"}},
+    responses={
+        404: {"description": "Booking not found"},
+        409: {"description": "The booking is checked in"},
+    },
 )
 def delete_booking(booking_id: int) -> None:
-    if not store.delete_booking(booking_id):
+    try:
+        deleted = store.delete_booking(booking_id)
+    except BookingInUseError:
+        raise HTTPException(status.HTTP_409_CONFLICT, "The booking is checked in") from None
+    if not deleted:
         raise HTTPException(status.HTTP_404_NOT_FOUND, "Booking not found")
 
 

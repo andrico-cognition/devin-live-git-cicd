@@ -137,6 +137,29 @@ def test_deleting_an_unknown_booking_returns_404(client: TestClient) -> None:
     assert response.json() == {"detail": "Booking not found"}
 
 
+def test_a_checked_in_booking_cannot_be_deleted(
+    client: TestClient, new_booking: dict[str, str]
+) -> None:
+    client.post("/bookings", json=new_booking)
+    client.post("/bookings/1/check-in")
+
+    response = client.delete("/bookings/1")
+
+    assert response.status_code == 409
+    assert response.json() == {"detail": "The booking is checked in"}
+    assert client.get("/bookings/1").status_code == 200
+
+
+def test_a_checked_out_booking_can_be_deleted(
+    client: TestClient, new_booking: dict[str, str]
+) -> None:
+    client.post("/bookings", json=new_booking)
+    client.post("/bookings/1/check-in")
+    client.post("/bookings/1/check-out")
+
+    assert client.delete("/bookings/1").status_code == 204
+
+
 def test_checking_out_sets_the_status(client: TestClient, new_booking: dict[str, str]) -> None:
     client.post("/bookings", json=new_booking)
     client.post("/bookings/1/check-in")
