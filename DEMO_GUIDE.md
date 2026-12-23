@@ -20,9 +20,13 @@ The times come from one full run. Most of each beat is CI running, not Devin.
 
 Finish these in Devin University first. The session assumes them.
 
-- Starting a session and writing a clear prompt
-- Connecting a repository and AGENTS.md
-- Reviewing a pull request from Devin
+- [Devin Foundations](https://learndevin.com/course/devin-foundations): plan, act, verify
+- [Cloud 101](https://learndevin.com/course/cloud-101): give Devin a task, review its pull
+  request
+- [Cloud 102](https://learndevin.com/course/cloud-102): rules, skills and AGENTS.md
+- [Cloud 103](https://learndevin.com/course/cloud-103): one task per session
+- [Devin for Admins](https://learndevin.com/course/devin-for-admins): connections and
+  integrations
 
 To run the demo yourself you need:
 
