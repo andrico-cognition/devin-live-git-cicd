@@ -17,7 +17,7 @@ class BookingStore:
     def list_bookings(self) -> list[Booking]:
         return list(self._bookings.values())
 
-    def get_booking(self, booking_id: int) -> Booking | None:
+    def find_booking(self, booking_id: int) -> Booking | None:
         return self._bookings.get(booking_id)
 
     def add_booking(self, new_booking: NewBooking) -> Booking:
@@ -50,6 +50,13 @@ class BookingStore:
 
     def delete_booking(self, booking_id: int) -> bool:
         return self._bookings.pop(booking_id, None) is not None
+
+    def check_out(self, booking_id: int) -> Booking | None:
+        booking = self._bookings.get(booking_id)
+        if booking is None:
+            return None
+        booking.status = BookingStatus.CHECKED_OUT
+        return booking
 
     def clear(self) -> None:
         self._bookings.clear()
