@@ -25,7 +25,6 @@ Bookings live in memory and are gone after a restart.
 | `POST /bookings` | Books a room. 409 if the room is already booked for that time |
 | `GET /bookings/{booking_id}` | Returns one booking, or 404 |
 | `POST /bookings/{booking_id}/check-in` | Checks in to a booking, or 404 |
-| `POST /bookings/{booking_id}/check-out` | Checks out of a booking, or 404 |
 
 ```sh
 curl -X POST localhost:8000/bookings -H 'content-type: application/json' -d '{

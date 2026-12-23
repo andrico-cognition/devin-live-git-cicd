@@ -49,8 +49,7 @@
       "BookingStatus": {
         "enum": [
           "booked",
-          "checked_in",
-          "checked_out"
+          "checked_in"
         ],
         "title": "BookingStatus",
         "type": "string"
@@ -155,7 +154,7 @@
   },
   "info": {
     "title": "bookings-service",
-    "version": "1.1.0"
+    "version": "1.0.0"
   },
   "openapi": "3.1.0",
   "paths": {
@@ -227,45 +226,6 @@
       }
     },
     "/bookings/{booking_id}": {
-      "delete": {
-        "operationId": "delete_booking_bookings__booking_id__delete",
-        "parameters": [
-          {
-            "in": "path",
-            "name": "booking_id",
-            "required": true,
-            "schema": {
-              "title": "Booking Id",
-              "type": "integer"
-            }
-          }
-        ],
-        "responses": {
-          "204": {
-            "description": "Successful Response"
-          },
-          "404": {
-            "description": "Booking not found"
-          },
-          "409": {
-            "description": "The booking is checked in"
-          },
-          "422": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            },
-            "description": "Validation Error"
-          }
-        },
-        "summary": "Delete a booking",
-        "tags": [
-          "bookings"
-        ]
-      },
       "get": {
         "operationId": "get_booking_bookings__booking_id__get",
         "parameters": [
@@ -350,51 +310,6 @@
           }
         },
         "summary": "Check in to a booking",
-        "tags": [
-          "bookings"
-        ]
-      }
-    },
-    "/bookings/{booking_id}/check-out": {
-      "post": {
-        "operationId": "check_out_bookings__booking_id__check_out_post",
-        "parameters": [
-          {
-            "in": "path",
-            "name": "booking_id",
-            "required": true,
-            "schema": {
-              "title": "Booking Id",
-              "type": "integer"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Booking"
-                }
-              }
-            },
-            "description": "Successful Response"
-          },
-          "404": {
-            "description": "Booking not found"
-          },
-          "422": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            },
-            "description": "Validation Error"
-          }
-        },
-        "summary": "Check out of a booking",
         "tags": [
           "bookings"
         ]
