@@ -96,3 +96,17 @@ def test_checking_in_sets_the_status(client: TestClient, new_booking: dict[str, 
 
 def test_checking_in_to_an_unknown_booking_returns_404(client: TestClient) -> None:
     assert client.post("/bookings/99/check-in").status_code == 404
+
+
+def test_checking_out_sets_the_status(client: TestClient, new_booking: dict[str, str]) -> None:
+    client.post("/bookings", json=new_booking)
+    client.post("/bookings/1/check-in")
+
+    response = client.post("/bookings/1/check-out")
+
+    assert response.status_code == 200
+    assert response.json()["status"] == "checked_out"
+
+
+def test_checking_out_of_an_unknown_booking_returns_404(client: TestClient) -> None:
+    assert client.post("/bookings/99/check-out").status_code == 404
