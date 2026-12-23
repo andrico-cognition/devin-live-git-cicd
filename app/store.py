@@ -7,6 +7,10 @@ class RoomUnavailableError(Exception):
     """The room already has a booking overlapping the requested time."""
 
 
+class BookingInUseError(Exception):
+    """The booking is checked in, so the room is in use."""
+
+
 class BookingStore:
     """Bookings held in memory. The service has no database."""
 
@@ -47,6 +51,15 @@ class BookingStore:
             return None
         booking.status = BookingStatus.CHECKED_IN
         return booking
+
+    def delete_booking(self, booking_id: int) -> bool:
+        booking = self._bookings.get(booking_id)
+        if booking is None:
+            return False
+        if booking.status == BookingStatus.CHECKED_IN:
+            raise BookingInUseError
+        del self._bookings[booking_id]
+        return True
 
     def check_out(self, booking_id: int) -> Booking | None:
         booking = self._bookings.get(booking_id)
