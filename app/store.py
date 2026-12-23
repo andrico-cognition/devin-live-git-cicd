@@ -48,6 +48,9 @@ class BookingStore:
         booking.status = BookingStatus.CHECKED_IN
         return booking
 
+    def delete_booking(self, booking_id: int) -> bool:
+        return self._bookings.pop(booking_id, None) is not None
+
     def clear(self) -> None:
         self._bookings.clear()
         self._next_id = 1

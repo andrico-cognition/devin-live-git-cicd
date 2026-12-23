@@ -38,6 +38,17 @@ def get_booking(booking_id: int) -> Booking:
     return booking
 
 
+@router.delete(
+    "/{booking_id}",
+    status_code=status.HTTP_204_NO_CONTENT,
+    summary="Delete a booking",
+    responses={404: {"description": "Booking not found"}},
+)
+def delete_booking(booking_id: int) -> None:
+    if not store.delete_booking(booking_id):
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "Booking not found")
+
+
 @router.post(
     "/{booking_id}/check-in",
     summary="Check in to a booking",

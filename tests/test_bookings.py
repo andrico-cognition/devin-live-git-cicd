@@ -96,3 +96,42 @@ def test_checking_in_sets_the_status(client: TestClient, new_booking: dict[str, 
 
 def test_checking_in_to_an_unknown_booking_returns_404(client: TestClient) -> None:
     assert client.post("/bookings/99/check-in").status_code == 404
+
+
+def test_deleting_a_booking_returns_204_with_no_body(
+    client: TestClient, new_booking: dict[str, str]
+) -> None:
+    client.post("/bookings", json=new_booking)
+
+    response = client.delete("/bookings/1")
+
+    assert response.status_code == 204
+    assert response.content == b""
+
+
+def test_a_deleted_booking_can_no_longer_be_read_or_listed(
+    client: TestClient, new_booking: dict[str, str]
+) -> None:
+    client.post("/bookings", json=new_booking)
+    client.post("/bookings", json=new_booking | {"room": "Hopper"})
+
+    client.delete("/bookings/1")
+
+    assert client.get("/bookings/1").status_code == 404
+    assert [booking["id"] for booking in client.get("/bookings").json()] == [2]
+
+
+def test_a_room_can_be_booked_again_after_its_booking_is_deleted(
+    client: TestClient, new_booking: dict[str, str]
+) -> None:
+    client.post("/bookings", json=new_booking)
+    client.delete("/bookings/1")
+
+    assert client.post("/bookings", json=new_booking).status_code == 201
+
+
+def test_deleting_an_unknown_booking_returns_404(client: TestClient) -> None:
+    response = client.delete("/bookings/99")
+
+    assert response.status_code == 404
+    assert response.json() == {"detail": "Booking not found"}
